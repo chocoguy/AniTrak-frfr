@@ -8,10 +8,12 @@
 
 /* Begin PBXBuildFile section */
 		F21196F22FFADF420042F54B /* Toasts in Frameworks */ = {isa = PBXBuildFile; productRef = F21196F12FFADF420042F54B /* Toasts */; };
+		F21197502FFB40DD0042F54B /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = F211974F2FFB40DD0042F54B /* README.md */; };
 		F25DF7852FF95AF600BBF36F /* Todos.md in Resources */ = {isa = PBXBuildFile; fileRef = F25DF7842FF95AF600BBF36F /* Todos.md */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		F211974F2FFB40DD0042F54B /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		F25DF7842FF95AF600BBF36F /* Todos.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Todos.md; sourceTree = "<group>"; };
 		F2D2C94F2FF70CD30026FB6D /* AniTrak.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AniTrak.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -37,6 +39,7 @@
 		F2D2C9462FF70CD30026FB6D = {
 			isa = PBXGroup;
 			children = (
+				F211974F2FFB40DD0042F54B /* README.md */,
 				F25DF7842FF95AF600BBF36F /* Todos.md */,
 				F2D2C9512FF70CD30026FB6D /* AniTrak */,
 				F2D2C9502FF70CD30026FB6D /* Products */,
@@ -116,6 +119,7 @@
 		F2D2C94D2FF70CD30026FB6D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				F21197502FFB40DD0042F54B /* README.md in Resources */,
 				F25DF7852FF95AF600BBF36F /* Todos.md in Resources */,
 			);
 		};
