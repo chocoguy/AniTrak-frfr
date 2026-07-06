@@ -1,0 +1,77 @@
+[
+	{
+				"localOriginalSourceId": "6762917e-e6a5-486e-a0a3-571cda773764",
+		"dbOriginalSourceId": 1,
+		"name": "other"
+	},
+	{
+						"localOriginalSourceId": "8dd77f54-ba66-4819-9fc8-8e8d69d09878",
+		"dbOriginalSourceId": 2,
+		"name": "original"
+	},
+	{
+						"localOriginalSourceId": "a46f0343-b0de-44f7-b3e4-ff3e68e8ae0a",
+		"dbOriginalSourceId": 3,
+		"name": "manga"
+	},
+	{
+						"localOriginalSourceId": "644deff5-fab8-4887-852e-20a9dd691fd6",
+		"dbOriginalSourceId": 4,
+		"name": "4_koma_Manga"
+	},
+		{
+							"localOriginalSourceId": "62319b57-382a-448e-b103-b0cb2ff6109e",
+		"dbOriginalSourceId": 5,
+		"name": "web_manga"
+	},
+		{
+							"localOriginalSourceId": "de92d648-fe43-446e-af93-917da58959c9",
+		"dbOriginalSourceId": 6,
+		"name": "digital_manga"
+	},
+		{
+							"localOriginalSourceId": "3b837e14-76d4-4ac7-92a3-bde448f8ce5b",
+		"dbOriginalSourceId": 7,
+		"name": "novel"
+	},
+		{
+							"localOriginalSourceId": "b3d79bf0-4723-4b14-89fd-22c969027532",
+		"dbOriginalSourceId": 8,
+		"name": "light_novel"
+	},
+		{
+							"localOriginalSourceId": "978ca252-35f1-4083-9d1c-65d942fea9a7",
+		"dbOriginalSourceId": 9,
+		"name": "visual_novel"
+	},
+		{
+							"localOriginalSourceId": "f90693d1-d8ac-4b5c-af79-a08f01267398",
+		"dbOriginalSourceId": 10,
+		"name": "game"
+	},
+		{
+							"localOriginalSourceId": "aad218f8-f6e0-4a7e-b263-699a5b5e78a8",
+		"dbOriginalSourceId": 11,
+		"name": "card_game"
+	},
+	{
+						"localOriginalSourceId": "c8fddf4d-6efd-4f07-89a7-00c5bde33284",
+		"dbOriginalSourceId": 12,
+		"name": "book"
+	},
+	{
+						"localOriginalSourceId": "25e45420-8250-4690-9893-eefaf0195811",
+		"dbOriginalSourceId": 13,
+		"name": "picture_book"
+	},
+	{
+						"localOriginalSourceId": "826809ff-ffc4-4057-b878-3729b16d2e61",
+		"dbOriginalSourceId": 14,
+		"name": "radio"
+	},
+	{
+						"localOriginalSourceId": "4ae9bb13-327f-4f00-8e7d-3d7fdd01e147",
+		"dbOriginalSourceId": 15,
+		"name": "music"
+	}
+]

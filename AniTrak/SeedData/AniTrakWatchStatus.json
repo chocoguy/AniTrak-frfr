@@ -1,0 +1,22 @@
+[
+	{
+		"localWatchStatusId": "8c19c329-4db5-47ec-91a8-86a1e5056e2e",
+		"name": "watching"
+	},
+	{
+		"localWatchStatusId": "48efb63e-f0e3-46be-a75b-57804ab40f9a",
+		"name": "completed"
+	},
+	{
+		"localWatchStatusId": "093ac577-459c-4123-9c54-3ca2b2ae1272",
+		"name": "on_hold"
+	},
+	{
+		"localWatchStatusId": "78e8f4ea-b7ca-4013-b26e-83839cbca720",
+		"name": "dropped"
+	},
+	{
+		"localWatchStatusId": "5e495649-fbe4-4ba5-9bfb-5503b8137166",
+		"name": "plan_to_watch"
+	}
+]

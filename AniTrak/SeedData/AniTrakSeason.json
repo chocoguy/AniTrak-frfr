@@ -1,0 +1,22 @@
+[
+	{
+			"localSeasonId": "366ad664-dd08-4a3f-baa7-15fda9ec17de",
+		"dbSeasonId": 1,
+		"name": "winter"
+	},
+	{
+					"localSeasonId": "361ea3cf-4cc3-456d-8776-30ca2e85350f",
+		"dbSeasonId": 2,
+		"name": "spring"
+	},
+	{
+					"localSeasonId": "59fc08ad-5c0b-4782-a576-501571066838",
+		"dbSeasonId": 3,
+		"name": "summer"
+	},
+	{
+					"localSeasonId": "8609d33a-124a-4f4a-bf51-3a6ec85606d0",
+		"dbSeasonId": 4,
+		"name": "fall"
+	}
+]

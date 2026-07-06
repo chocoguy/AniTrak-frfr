@@ -1,0 +1,17 @@
+[
+	{
+        		"localStudioId": "fe098970-9179-4acc-97b2-b0c6cd49706e",
+		"dbStudioId": 1,
+		"name": "Shaft"
+	},
+    {
+                "localStudioId": "f0d0cc0c-c834-4773-9bda-38115ac87b7a",
+        "dbStudioId": 2,
+        "name": "A-1 Pictures"
+    },
+    {
+                "localStudioId": "588a5560-4030-4dc2-af88-1c061e7180d1",
+        "dbStudioId": 3,
+        "name": "Yostar Pictures"
+    }
+]

@@ -1,0 +1,130 @@
+[
+	{
+		"localAnimeId": "52510e52-787f-45a5-8f42-951abf27dcce",
+		"dbAnimeId": 1,
+		"malAnimeId": 9756,
+		"title": "Mahou Shoujo Madoka★Magica",
+        "shownTitle": "Mahou Shoujo Madoka★Magica",
+		"year": 2011,
+		"episodes": 12,
+		"createdLocally": false,
+
+
+		"seasonKey": "winter",
+		"mediaTypeKey": "tv",
+		"originalSourceKey": "original",
+		"airDayKey": "friday",
+
+		"tagKeys": ["Mahou Shoujo", "Psychological", "Suspense", "Drama"],
+		"studioKeys": ["Shaft"],
+
+
+		"titleShort": "",
+		"titleRomanized": "Puella Magi Madoka Magica",
+		"titleKana": "魔法少女まどか★マギカ",
+		"onAir": "2011-01-07",
+		"offAir":  "2011-04-22",
+		"synopsis": "Madoka Kaname and Sayaka Miki are regular middle school girls with regular lives, but all that changes when they encounter Kyuubey, a cat-like magical familiar, and Homura Akemi, the new transfer student.\n\nKyuubey offers them a proposition: he will grant any one of their wishes and in exchange, they will each become a magical girl, gaining enough power to fulfill their dreams. However, Homura Akemi, a magical girl herself, urges them not to accept the offer, stating that everything is not what it seems.\n\nA story of hope, despair, and friendship, Mahou Shoujo Madoka★Magica deals with the difficulties of being a magical girl and the price one has to pay to make a dream come true.\n\n[Written by MAL Rewrite] ",
+		"reception": "Mahou Shoujo Madoka★Magica has garnered widespread critical acclaim, particularly in regards to its subversive approach toward the magical girl subgenre. In a 2012 interview, series writer Gen Urobuchi remarked that the original story was influenced by Hidamari Sketch, Magical Girl Lyrical Nanoha, and Le Portrait de Petite Cossette. \n\nThe series has received various awards and nominations since its release. In 2011, it won the Grand Prize for Animation at the 15th Japan Media Arts Awards; the Television Award at the 16th Animation Kobe Awards; and 12 Newtype awards. In 2012, it won the 43rd Seiun Award for Best Media as well as the Television Award at the 11th Tokyo Anime Awards.\n\nReleased on Blu-ray and DVD in six volumes in Japan from April 27, 2011 to September 21, 2011, the anime was considered a commercial success, with each volume selling over 50,000 copies. It was also released in the same formats in North America by Aniplex from February 14, 2012 to June 12, 2012, spanning three volumes. The company later released a Blu-ray complete box set on September 27, 2016. The series has received multiple video game adaptations and cameos in other media.\n",
+		"malScore": 8.39,
+		"malRank": 238,
+		"malWatching": 61501,
+		"malCompleted": 1001681,
+		"malOnHold": 34514,
+		"malDropped": 29935,
+		"malPlanToWatch": 289794,
+
+
+		"poster": "https://cdn.myanimelist.net/images/anime/11/55225l.jpg",
+		"episodeTime": 24,
+		"lastSynced": "2026-06-29",
+		"pullCount": 0,
+		"lastModified": "2026-06-29"
+	},
+    {
+        "localAnimeId": "ace31bd9-1ab7-4639-a00b-792ca761e534",
+        "dbAnimeId": 2,
+        "malAnimeId": 50709,
+        "title": "Lycoris Recoil",
+        "shownTitle": "Lycoris Recoil",
+        "year": 2022,
+        "episodes": 13,
+        "createdLocally": false,
+
+
+        "seasonKey": "summer",
+        "mediaTypeKey": "tv",
+        "originalSourceKey": "original",
+        "airDayKey": "saturday",
+
+        "tagKeys": ["Action"],
+        "studioKeys": ["A-1 Pictures"],
+
+
+        "titleShort": "LycoReco",
+        "titleRomanized": "Lycoris Recoil",
+        "titleKana": "リコリス・リコイル",
+        "onAir": "2022-07-02",
+        "offAir":  "2022-09-24",
+        "synopsis": "The number of terrorist acts in Japan has never been lower, thanks to the efforts of a syndicate called Direct Attack (DA). The organization raises orphaned girls as killers to carry out assassinations under their \"Lycoris\" program. Takina Inoue is an exceptional Lycoris with a strong sense of purpose and a penchant for perfection. Unfortunately, a hostage situation tests her patience, and the resulting act of insubordination leads to her transfer out of DA. Not thrilled about losing the only place she belonged to, she reluctantly arrives at her new base of operations—LycoReco, a cafe in disguise.\n\nTakina's new partner, however, turns out to be quite different from what she imagined. Despite being the famed Lycoris prodigy, Chisato Nishikigi appears almost unconcerned with her duties. She drags Takina along on all kinds of odd jobs under the simple explanation of helping people in need. Takina is even more puzzled when Chisato takes down a group of armed assailants without killing any of them. Feeling like a fish out of water, Takina itches to get reinstated into DA—but Chisato is determined to prove to her that there is more to a life than just taking them.\n\n[Written by MAL Rewrite]\n",
+        
+        "reception": "Lycoris Recoil was released on Blu-ray and DVD in Japan from September 21, 2022 to February 22, 2023.",
+        "malScore": 8.14,
+        "malRank": 529,
+        "malWatching": 65472,
+        "malCompleted": 348596,
+        "malOnHold": 17316,
+        "malDropped": 18198,
+        "malPlanToWatch": 151391,
+
+
+        "poster": "https://cdn.myanimelist.net/images/anime/1261/127311l.jpg",
+        "episodeTime": 24,
+        "lastSynced": "2026-07-01",
+        "pullCount": 0,
+        "lastModified": "2026-07-01"
+    },
+    {
+        "localAnimeId": "4f1452b3-64ef-4995-82e5-939a44316ac6",
+        "dbAnimeId": 3,
+        "malAnimeId": 62913,
+        "title": "Needy Girl Overdose",
+        "shownTitle": "NGO",
+        "year": 2026,
+        "episodes": 13,
+        "createdLocally": false,
+
+
+        "seasonKey": "summer",
+        "mediaTypeKey": "tv",
+        "originalSourceKey": "visual_novel",
+        "airDayKey": "sunday",
+
+        "tagKeys": ["Otaku Culture", "Avant Garde", "Action"],
+        "studioKeys": ["Yostar Pictures"],
+
+
+        "titleShort": "NGO",
+        "titleRomanized": "Needy Girl Overdose",
+        "titleKana": "NEEDY GIRL OVERDOSE",
+        "onAir": "2026-04-05",
+        "offAir":  "2026-06-28",
+        "synopsis": "OMGkawaiiAngel—also known as KAngel—is one of the internet's most recognizable streamers, drawing attention from fans and fellow creators alike through her constant online presence. Behind the screen, however, her offline life as Ame reveals a far more lonely reality.\n\nAs rival streamers rise alongside her and those around her struggle to find their own place within this attention-driven digital world, Ame continues to balance the relentless expectations surrounding KAngel with the person she is away from the screen.\n\n[Written by MAL Rewrite]",
+        
+        "reception": "Needy Girl Overdose is based on the 2022 visual novel Needy Streamer Overload.",
+        "malScore": 6.96,
+        "malRank": 4990,
+        "malWatching": 20658,
+        "malCompleted": 6678,
+        "malOnHold": 1596,
+        "malDropped": 4902,
+        "malPlanToWatch": 26743,
+
+
+        "poster": "https://cdn.myanimelist.net/images/anime/1755/154935l.jpg",
+        "episodeTime": 25,
+        "lastSynced": "2026-07-01",
+        "pullCount": 0,
+        "lastModified": "2026-07-01"
+    }
+]

@@ -1,0 +1,37 @@
+[
+	{
+		"localMediaTypeId": "2ab13cdb-bf09-46c1-900f-e927a8a11ddb",
+		"dbMediaTypeId": 1,
+		"name": "unknown"
+	},
+	{
+				"localMediaTypeId": "9739d291-76f6-4405-bd2b-e47448bdb335",
+		"dbMediaTypeId": 2,
+		"name": "tv"
+	},
+	{
+				"localMediaTypeId": "17a92653-3179-4300-9e64-3c9de410b784",
+		"dbMediaTypeId": 3,
+		"name": "ova"
+	},
+	{
+				"localMediaTypeId": "9b660907-575b-419c-a528-243f8bf56483",
+		"dbMediaTypeId": 4,
+		"name": "movie"
+	},
+	{
+				"localMediaTypeId": "315248da-e676-48c0-8527-f4702a2a755a",
+		"dbMediaTypeId": 5,
+		"name": "special"
+	},
+	{
+				"localMediaTypeId": "5b8a9bfc-776d-41ee-b81d-51c3c932fa20",
+		"dbMediaTypeId": 6,
+		"name": "ona"
+	},
+	{
+				"localMediaTypeId": "d1b1f874-fc13-4292-8582-59cf06ab288c",
+		"dbMediaTypeId": 7,
+		"name": "music"
+	}
+]

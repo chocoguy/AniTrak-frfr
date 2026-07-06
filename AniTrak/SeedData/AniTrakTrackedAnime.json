@@ -1,0 +1,50 @@
+[
+	{
+		"localTrackedAnimeId": "f974240a-4471-4e49-9773-6023b96ae000",
+
+		"animeKey": "Mahou Shoujo Madoka★Magica",
+		"watchStatusKey": "watching",
+
+
+		"startedWatching": "2026-06-16",
+		"stoppedWatching": null,
+		"lastWatched": "2026-06-25",
+		"episodesWatched": 8,
+		"lastModified": "2026-06-25",
+		"isDeleted": false,
+		"progress": 0.66,
+		"timeWatched": 192
+	},
+    {
+        "localTrackedAnimeId": "697ce257-a3bd-4a70-9ccb-05fc0fe017a5",
+
+        "animeKey": "Lycoris Recoil",
+        "watchStatusKey": "watching",
+
+
+        "startedWatching": "2026-07-02",
+        "stoppedWatching": null,
+        "lastWatched": "2026-07-04",
+        "episodesWatched": 4,
+        "lastModified": "2026-07-04",
+        "isDeleted": false,
+        "progress": 0.30,
+        "timeWatched": 96
+    },
+    {
+        "localTrackedAnimeId": "84bb341b-fd24-405d-92c8-4744bb8daad0",
+
+        "animeKey": "Needy Girl Overdose",
+        "watchStatusKey": "plan_to_watch",
+
+
+        "startedWatching": null,
+        "stoppedWatching": null,
+        "lastWatched": null,
+        "episodesWatched": 0,
+        "lastModified": "2026-07-03",
+        "isDeleted": false,
+        "progress": 0.00,
+        "timeWatched": 0
+    }
+]

@@ -1,0 +1,42 @@
+[
+	{
+		"localAirDayId": "364a339e-78e8-4385-8eae-57353a5d0922",
+		"dbAirDayId": 1,
+		"name": "monday"
+	},
+	{
+		"localAirDayId": "6349191e-5c5a-45d3-b9f0-fdc19212c998",
+		"dbAirDayId": 2,
+		"name": "tuesday"
+	},
+	{
+	    "localAirDayId": "5678eb8d-18d3-43ec-9dd7-f751231c0a15",
+		"dbAirDayId": 3,
+		"name": "wednesday"
+	},
+	{
+		"localAirDayId": "db06aaa1-3443-458d-ad06-83f2e5f49ce7",
+		"dbAirDayId": 4,
+		"name": "thursday"
+	},
+	{
+		"localAirDayId": "b3bad396-d139-44f0-ab9e-831edbe2d216",
+		"dbAirDayId": 5,
+		"name": "friday"
+	},
+	{
+		"localAirDayId": "a386ac98-668e-4979-89d6-31e6d03764bc",
+		"dbAirDayId": 6,
+		"name": "saturday"
+	},
+	{
+		"localAirDayId": "722ea5a6-e598-4c30-8d4f-31baffe7abfe",
+		"dbAirDayId": 7,
+		"name": "sunday"
+	},
+    {
+        "localAirDayId": "76963fd5-5a6f-4016-b509-6dc1527114a4",
+        "dbAirDayId": 8,
+        "name": "unknown"
+    }
+]

@@ -1,0 +1,42 @@
+[
+	{
+        		"localTagId": "09dd9fa2-669d-4add-8435-98348802ae29",
+		"dbTagId": 1,
+		"name": "Award Winning"
+	},
+	{
+                		"localTagId": "b9742f4f-750e-4743-84bb-7baa115f340c",
+		"dbTagId": 2,
+		"name": "Drama"
+	},
+	{
+                		"localTagId": "91f092dd-71db-41c0-9154-5d2117ec2871",
+		"dbTagId": 3,
+		"name": "Mahou Shoujo"
+	},
+	{
+                		"localTagId": "11861839-3bc3-431b-a709-dd080e8345eb",
+		"dbTagId": 4,
+		"name": "Psychological"
+	},
+    {
+                		"localTagId": "8db8a9e9-472e-4c79-b42e-317a90ef74da",
+		"dbTagId": 5,
+        "name": "Suspense"
+    },
+    {
+                        "localTagId": "0afa1c96-ed73-48d1-b54c-964b0c57a4f0",
+        "dbTagId": 6,
+        "name": "Action"
+    },
+    {
+                        "localTagId": "e3253494-7d19-4d24-926f-5a7c6c8232eb",
+        "dbTagId": 7,
+        "name": "Avant Garde"
+    },
+    {
+                        "localTagId": "ee9cc2ab-0e47-4681-ab05-a1dfe08505e8",
+        "dbTagId": 8,
+        "name": "Otaku Culture"
+    }
+]
