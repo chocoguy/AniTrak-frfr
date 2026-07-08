@@ -6,6 +6,8 @@
 //
 
 
+//! Not used
+
 struct AnimeATO: Codable {
     
     let dbAnimeId: Int

@@ -1,24 +1,18 @@
 //
-//  AnimeAPIController.swift
+//  AniTrakAPIController.swift
 //  AniTrak
 //
-//  Created by Grok on 2026-07-05.
-//  Controller for fetching anime data from the AniTrak API and translating it
-//  into local SwiftData models.
+//  Created by Edgar Zarco on 7/6/26.
 //
 
 import SwiftData
 import Foundation
 
-// MARK: - Lightweight Search Result (NOT persisted)
 
-/// Lightweight, ephemeral model used for search results.
-/// This is intentionally NOT a SwiftData @Model — it is cheap to create,
-/// perfect for SwiftUI lists, and avoids polluting the local database
-/// with anime the user only searched for.
+
 struct AnimeSearchResult: Identifiable, Hashable, Sendable {
-    let id: Int                    // Stable identifier (prefers malId, falls back to api animeId)
-    let apiId: Int                 // The internal API id (use this to fetch full details)
+    let id: Int
+    let apiId: Int
     let malId: Int
     let title: String
     let titleShort: String?
@@ -29,14 +23,12 @@ struct AnimeSearchResult: Identifiable, Hashable, Sendable {
     let mediaTypeName: String?
     let seasonName: String?
     let onAir: Date?
-    let synopsis: String?          // Occasionally present in search results
-
-    // Convenience for UI
+    let synopsis: String?
     var displayTitle: String {
         titleShort ?? title
     }
 
-    // Hashable / Identifiable conformance
+
     static func == (lhs: AnimeSearchResult, rhs: AnimeSearchResult) -> Bool {
         lhs.id == rhs.id
     }
@@ -45,8 +37,6 @@ struct AnimeSearchResult: Identifiable, Hashable, Sendable {
         hasher.combine(id)
     }
 }
-
-// MARK: - API DTOs (matching the JSON structure from /search and /anime/{id})
 
 struct APISeason: Decodable {
     let seasonId: Int
@@ -107,11 +97,31 @@ struct APIAnime: Decodable {
     let tags: [String]?
 }
 
-// MARK: - API Controller
+
+
+struct AnimeRecommendation: Identifiable, Hashable, Sendable, Decodable {
+    let malId: Int
+    let title: String
+    let poster: String?
+
+    var id: Int { malId }
+}
+
+struct AnimeRelated: Identifiable, Hashable, Sendable, Decodable {
+    let malId: Int
+    let title: String
+    let poster: String?
+    let relationType: String
+
+    var id: Int { malId }
+}
+
+
 
 actor AnimeAPIController {
     static let shared = AnimeAPIController()
     
+    #warning("Before TestFlight: point baseURL at the hosted HTTPS API and replace the hardcoded /sync password — localhost only works in the simulator.")
     private let baseURL = URL(string: "http://localhost:5265/api/AniTrak/")!
     private let decoder: JSONDecoder
     
@@ -119,42 +129,93 @@ actor AnimeAPIController {
         self.decoder = Self.makeAPIDecoder()
     }
     
-    // MARK: - Date Decoder
+    //-----------------------------
+    // Date Formatters, what a Mess
+    //-----------------------------
+
+    // lastSynced: "2026-07-06T23:26:16.511261Z" (UTC with fractional seconds)
+    private nonisolated(unsafe) static let isoFractionalFormatter: ISO8601DateFormatter = {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return formatter
+    }()
+
+    // "2026-07-06T23:26:16Z" (UTC, no fractional seconds)
+    private nonisolated(unsafe) static let isoFormatter = ISO8601DateFormatter()
+
+    // onAir/offAir/lastModified: "2018-01-07T00:00:00" (no timezone — treated as UTC)
+    private nonisolated(unsafe) static let dateTimeFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = TimeZone(secondsFromGMT: 0)
+        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+        return formatter
+    }()
+
+    // "2018-01-07"
+    private nonisolated(unsafe) static let dateOnlyFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = TimeZone(secondsFromGMT: 0)
+        formatter.dateFormat = "yyyy-MM-dd"
+        return formatter
+    }()
+
+    private static func parseAPIDate(_ dateStr: String) -> Date? {
+        if let date = attemptFormats(dateStr) { return date }
+
+        if let stripped = strippingFractionalSeconds(dateStr) {
+            return attemptFormats(stripped)
+        }
+        return nil
+    }
+
+    private static func attemptFormats(_ dateStr: String) -> Date? {
+        if let date = isoFractionalFormatter.date(from: dateStr) { return date }
+        if let date = isoFormatter.date(from: dateStr) { return date }
+        if let date = dateTimeFormatter.date(from: dateStr) { return date }
+        if let date = dateOnlyFormatter.date(from: dateStr) { return date }
+        return nil
+    }
+
+    // "2026-07-07T01:16:41.307319Z" -> "2026-07-07T01:16:41Z"
+    private static func strippingFractionalSeconds(_ dateStr: String) -> String? {
+        guard let dotIndex = dateStr.firstIndex(of: ".") else { return nil }
+        let afterDot = dateStr.index(after: dotIndex)
+        let suffixStart = dateStr[afterDot...].firstIndex { !$0.isNumber } ?? dateStr.endIndex
+        return String(dateStr[..<dotIndex]) + String(dateStr[suffixStart...])
+    }
+
     private static func makeAPIDecoder() -> JSONDecoder {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .custom { decoder in
             let container = try decoder.singleValueContainer()
             let dateStr = try container.decode(String.self)
-            
-            let iso = ISO8601DateFormatter()
-            if let date = iso.date(from: dateStr) {
-                return date
+
+            guard let date = parseAPIDate(dateStr) else {
+                throw DecodingError.dataCorruptedError(
+                    in: container,
+                    debugDescription: "Unable to parse date string: \(dateStr)"
+                )
             }
-            
-            let formatter = DateFormatter()
-            formatter.locale = Locale(identifier: "en_US_POSIX")
-            formatter.timeZone = TimeZone(secondsFromGMT: 0)
-            
-            formatter.dateFormat = "yyyy-MM-dd"
-            if let date = formatter.date(from: dateStr) {
-                return date
-            }
-            
-            formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
-            if let date = formatter.date(from: dateStr) {
-                return date
-            }
-            
-            throw DecodingError.dataCorruptedError(
-                in: container,
-                debugDescription: "Unable to parse date string: \(dateStr)"
-            )
+            return date
         }
         return decoder
     }
     
-    // MARK: - Mapping Helpers
+    //-----------------------------
+    // End Date Formatters
+    //-----------------------------
     
+    
+    // MARK: - Mapping Helpers
+
+    // The API sends "0001-01-01T00:00:00"  instead of
+    // null for missing dates. Treat anything before 1900 as "no date".
+    private func realDate(_ date: Date?) -> Date? {
+        date.flatMap { Calendar.current.component(.year, from: $0) > 1900 ? $0 : nil }
+    }
+
     private func mapToSearchResult(_ api: APIAnime) -> AnimeSearchResult {
         let stableId = api.malId != 0 ? api.malId : api.animeId
         
@@ -175,10 +236,7 @@ actor AnimeAPIController {
         )
     }
     
-    // MARK: - Fetch Methods
-    
-    /// Search anime by query. Returns lightweight `AnimeSearchResult` structs
-    /// (never persisted). Ideal for search screens and lists.
+
     func search(query: String) async throws -> [AnimeSearchResult] {
         guard var components = URLComponents(url: baseURL.appendingPathComponent("anime/search"), resolvingAgainstBaseURL: true) else {
             throw URLError(.badURL)
@@ -199,8 +257,90 @@ actor AnimeAPIController {
         return apiResults.map { mapToSearchResult($0) }
     }
     
-    /// Fetch full anime details by the API's internal animeId.
-    /// Use this when the user wants to view details or add to their library.
+    
+    func searchForceMal(query: String) async throws -> [AnimeSearchResult] {
+        guard var components = URLComponents(url: baseURL.appendingPathComponent("anime/search/forcemal"), resolvingAgainstBaseURL: true) else {
+            throw URLError(.badURL)
+        }
+        components.queryItems = [URLQueryItem(name: "q", value: query)]
+        
+        guard let url = components.url else {
+            throw URLError(.badURL)
+        }
+        
+        let (data, response) = try await URLSession.shared.data(from: url)
+        
+        if let httpResponse = response as? HTTPURLResponse, !(200...299).contains(httpResponse.statusCode) {
+            throw URLError(.badServerResponse)
+        }
+        
+        let apiResults = try decoder.decode([APIAnime].self, from: data)
+        return apiResults.map { mapToSearchResult($0) }
+    }
+    
+    
+    
+    func getSeasonalMal() async throws -> [AnimeSearchResult] {
+        guard var components = URLComponents(url: baseURL.appendingPathComponent("anime/seasonal"), resolvingAgainstBaseURL: true) else {
+            throw URLError(.badURL)
+        }
+        guard let url = components.url else {
+            throw URLError(.badURL)
+        }
+        
+        let (data, response) = try await URLSession.shared.data(from: url)
+        
+        if let httpResponse = response as? HTTPURLResponse, !(200...299).contains(httpResponse.statusCode) {
+            throw URLError(.badServerResponse)
+        }
+        
+        let apiResults = try decoder.decode([APIAnime].self, from: data)
+        return apiResults.map { mapToSearchResult($0) }
+    }
+
+
+
+    func getRecommendationsMal(malId: Int) async throws -> [AnimeRecommendation] {
+        let url = baseURL.appendingPathComponent("anime/\(malId)/recommendations")
+
+        let (data, response) = try await URLSession.shared.data(from: url)
+
+        if let httpResponse = response as? HTTPURLResponse, !(200...299).contains(httpResponse.statusCode) {
+            throw URLError(.badServerResponse)
+        }
+
+        return try decoder.decode([AnimeRecommendation].self, from: data)
+    }
+
+
+    func getRelatedMal(malId: Int) async throws -> [AnimeRelated] {
+        let url = baseURL.appendingPathComponent("anime/\(malId)/related")
+
+        let (data, response) = try await URLSession.shared.data(from: url)
+
+        if let httpResponse = response as? HTTPURLResponse, !(200...299).contains(httpResponse.statusCode) {
+            throw URLError(.badServerResponse)
+        }
+
+        return try decoder.decode([AnimeRelated].self, from: data)
+    }
+
+
+
+    func getPicturesMal(malId: Int) async throws -> [String] {
+        let url = baseURL.appendingPathComponent("anime/\(malId)/pictures")
+
+        let (data, response) = try await URLSession.shared.data(from: url)
+
+        if let httpResponse = response as? HTTPURLResponse, !(200...299).contains(httpResponse.statusCode) {
+            throw URLError(.badServerResponse)
+        }
+
+        return try decoder.decode([String].self, from: data)
+    }
+
+
+
     func fetchAnime(by apiId: Int) async throws -> APIAnime {
         let url = baseURL.appendingPathComponent("anime/\(apiId)")
         
@@ -213,51 +353,30 @@ actor AnimeAPIController {
         return try decoder.decode(APIAnime.self, from: data)
     }
     
-    // MARK: - Import / Translate to Local SwiftData Models
-    
-    /// Translates a full `APIAnime` (usually from detail endpoint) into a local `Anime`.
-    /// Uses upsert logic: returns existing record if one with matching dbAnimeId or malId exists.
+
     func importAnime(from apiAnime: APIAnime, into context: ModelContext) throws -> Anime {
         
         // Upsert check
+        let dbAnimeId = apiAnime.animeId
+        let malAnimeId = apiAnime.malId
         let existingDescriptor: FetchDescriptor<Anime>
-        if apiAnime.animeId != 0 {
+        if dbAnimeId != 0 {
             existingDescriptor = FetchDescriptor<Anime>(
-                predicate: #Predicate { $0.dbAnimeId == apiAnime.animeId }
+                predicate: #Predicate { $0.dbAnimeId == dbAnimeId }
             )
         } else {
             existingDescriptor = FetchDescriptor<Anime>(
-                predicate: #Predicate { $0.malAnimeId == apiAnime.malId }
+                predicate: #Predicate { $0.malAnimeId == malAnimeId }
             )
         }
         
         if let existing = try? context.fetch(existingDescriptor).first {
             return existing
         }
-        
-        // Resolve relationships
-        let season = Season.findOrCreate(name: apiAnime.season?.name ?? "unknown", in: context)
-        let mediaType = MediaType.findOrCreate(name: apiAnime.mediaType?.name ?? "unknown", in: context)
-        let originalSource = OriginalSource.findOrCreate(name: apiAnime.originalSource?.name ?? "other", in: context)
-        let airDay = AirDay.findOrCreate(name: apiAnime.airDay?.name ?? "unknown", in: context)
-        
-        var resolvedTags: [Tag] = []
-        for name in apiAnime.tags ?? [] {
-            resolvedTags.append(Tag.findOrCreate(name: name, in: context))
-        }
-        
-        var resolvedStudios: [Studio] = []
-        for name in apiAnime.studios ?? [] {
-            resolvedStudios.append(Studio.findOrCreate(name: name, in: context))
-        }
-        
+
         // Filter bad placeholder dates
-        let validOnAir: Date? = apiAnime.onAir.flatMap {
-            Calendar.current.component(.year, from: $0) > 1900 ? $0 : nil
-        }
-        let validOffAir: Date? = apiAnime.offAir.flatMap {
-            Calendar.current.component(.year, from: $0) > 1900 ? $0 : nil
-        }
+        let validOnAir = realDate(apiAnime.onAir)
+        let validOffAir = realDate(apiAnime.offAir)
         
         let localAnime = Anime(
             dbAnimeId: apiAnime.animeId,
@@ -267,12 +386,12 @@ actor AnimeAPIController {
             year: apiAnime.year,
             episodes: apiAnime.episodeCount,
             createdLocally: false,
-            season: season,
-            mediaType: mediaType,
-            originalSource: originalSource,
-            airDay: airDay,
-            tags: resolvedTags.isEmpty ? nil : resolvedTags,
-            studios: resolvedStudios.isEmpty ? nil : resolvedStudios,
+            season: apiAnime.season?.name ?? "unknown",
+            mediaType: apiAnime.mediaType?.name ?? "unknown",
+            originalSource: apiAnime.originalSource?.name ?? "other",
+            airDay: apiAnime.airDay?.name ?? "unknown",
+            tags: apiAnime.tags ?? [],
+            studios: apiAnime.studios ?? [],
             titleShort: apiAnime.titleShort,
             titleRomanized: apiAnime.titleRomanized,
             titleKana: apiAnime.titleKana,
@@ -289,9 +408,9 @@ actor AnimeAPIController {
             malPlanToWatch: apiAnime.malPlanToWatch > 0 ? apiAnime.malPlanToWatch : nil,
             poster: apiAnime.poster,
             episodeTime: apiAnime.episodeLength > 0 ? apiAnime.episodeLength : nil,
-            lastSynced: apiAnime.lastSynced,
+            lastSynced: realDate(apiAnime.lastSynced),
             pullCount: 0,
-            lastModified: apiAnime.lastModified,
+            lastModified: realDate(apiAnime.lastModified),
             added: Date()
         )
         
@@ -299,24 +418,31 @@ actor AnimeAPIController {
         return localAnime
     }
     
-    // MARK: - High-Level Convenience Methods
+
     
-    /// Fetch full details for a search result and import it into the local database.
-    /// This is the recommended way to "add from search results".
-    func importFromSearchResult(_ searchResult: AnimeSearchResult, into context: ModelContext) async throws -> Anime {
-        // If we already have a good apiId, use it. Otherwise fall back to malId (not ideal but works if API supports it)
-        let apiIdToFetch = searchResult.apiId != 0 ? searchResult.apiId : searchResult.malId
-        
-        let fullDetail = try await fetchAnime(by: apiIdToFetch)
-        let localAnime = try importAnime(from: fullDetail, into: context)
-        try context.save()
-        return localAnime
-    }
-    
-    /// Import a specific anime by its API id (full detail endpoint).
-    /// Use this when you already know the internal id.
+  
     func importAnime(by apiId: Int, into context: ModelContext) async throws -> Anime {
-        let apiAnime = try await fetchAnime(by: apiId)
+        
+        
+        guard var components = URLComponents(url: baseURL.appendingPathComponent("anime/\(apiId)/sync"), resolvingAgainstBaseURL: true) else {
+            throw URLError(.badURL)
+        }
+        components.queryItems = [URLQueryItem(name: "password", value: "change-me")]
+        
+        guard let url = components.url else {
+            throw URLError(.badURL)
+        }
+        
+        let (data, response) = try await URLSession.shared.data(from: url)
+        
+        if let httpResponse = response as? HTTPURLResponse, !(200...299).contains(httpResponse.statusCode) {
+            throw URLError(.badServerResponse)
+        }
+
+        // The /sync route just returns the synced anime's id as an integer.
+        let syncedId = try JSONDecoder().decode(Int.self, from: data)
+        let apiAnime = try await fetchAnime(by: syncedId)
+
         let local = try importAnime(from: apiAnime, into: context)
         try context.save()
         return local

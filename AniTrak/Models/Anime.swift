@@ -11,35 +11,29 @@ import Foundation
 
 @Model
 final class Anime {
-    
-    var localAnimeId = UUID()
-    var dbAnimeId: Int //from online DB
-    var malAnimeId: Int? //from online DB
-    
-    var title: String
-    var shownTitle: String
-    var year: Int
-    var episodes: Int
-    var createdLocally: Bool
 
-    
-    
-    var season: Season //Local
-    var mediaType: MediaType //Local
-    var originalSource: OriginalSource //Local
-    var airDay: AirDay //Local
-    
-    
-    //1 Anime tracked by many users
+    var localAnimeId: UUID = UUID()
+    var dbAnimeId: Int = 0 //from online DB (negative = created locally)
+    var malAnimeId: Int? //from online DB
+
+    var title: String = ""
+    var shownTitle: String = ""
+    var year: Int = 0
+    var episodes: Int = 0
+    var createdLocally: Bool = false
+
+    // Used to be Relationships
+    var seasonName: String = "unknown"
+    var mediaTypeName: String = "unknown"
+    var originalSourceName: String = "other"
+    var airDayName: String = "unknown"
+    var tags: [String] = []
+    var studios: [String] = []
+
+    //1 Anime tracked by many users (optional per CloudKit rules)
     @Relationship(inverse: \TrackedAnime.anime)
-    var trackedAnimes: [TrackedAnime] = []
-    
-    
-    //Many Animes <-> many Tags / Studios (inverse defined on Tag / Studio)
-    var tags: [Tag]? = []
-    var studios: [Studio]? = []
-    
-    
+    var trackedAnimes: [TrackedAnime]? = []
+
     //OPTIONAL
     var titleShort: String?
     var titleRomanized: String?
@@ -60,26 +54,25 @@ final class Anime {
     var lastSynced: Date?
     var pullCount: Int = 0
     var lastModified: Date?
-    
-    var added: Date
-    
-    
-    init(localAnimeId: UUID = UUID(), dbAnimeId: Int, malAnimeId: Int? = nil, title: String, shownTitle: String, year: Int, episodes: Int, createdLocally: Bool, season: Season, mediaType: MediaType, originalSource: OriginalSource, airDay: AirDay, trackedAnimes: [TrackedAnime]? = nil, tags: [Tag]? = nil, studios: [Studio]? = nil, titleShort: String? = nil, titleRomanized: String? = nil, titleKana: String? = nil, onAir: Date? = nil, offAir: Date? = nil, synopsis: String? = nil, reception: String? = nil, malScore: Float? = nil, malRank: Int? = nil, malWatching: Int? = nil, malCompleted: Int? = nil, malOnHold: Int? = nil, malDropped: Int? = nil, malPlanToWatch: Int? = nil, poster: String? = nil, episodeTime: Int? = nil, lastSynced: Date? = nil, pullCount: Int, lastModified: Date? = nil, added: Date) {
+
+    var added: Date = Date()
+
+    init(localAnimeId: UUID = UUID(), dbAnimeId: Int, malAnimeId: Int? = nil, title: String, shownTitle: String, year: Int, episodes: Int, createdLocally: Bool, season: String = "unknown", mediaType: String = "unknown", originalSource: String = "other", airDay: String = "unknown", tags: [String] = [], studios: [String] = [], titleShort: String? = nil, titleRomanized: String? = nil, titleKana: String? = nil, onAir: Date? = nil, offAir: Date? = nil, synopsis: String? = nil, reception: String? = nil, malScore: Float? = nil, malRank: Int? = nil, malWatching: Int? = nil, malCompleted: Int? = nil, malOnHold: Int? = nil, malDropped: Int? = nil, malPlanToWatch: Int? = nil, poster: String? = nil, episodeTime: Int? = nil, lastSynced: Date? = nil, pullCount: Int = 0, lastModified: Date? = nil, added: Date = Date()) {
         self.localAnimeId = localAnimeId
         self.dbAnimeId = dbAnimeId
         self.malAnimeId = malAnimeId
         self.title = title
-        self.shownTitle = title
+        self.shownTitle = shownTitle
         self.year = year
         self.episodes = episodes
         self.createdLocally = createdLocally
-        self.season = season
-        self.mediaType = mediaType
-        self.originalSource = originalSource
-        self.airDay = airDay
-        self.trackedAnimes = trackedAnimes ?? []
+        self.seasonName = season
+        self.mediaTypeName = mediaType
+        self.originalSourceName = originalSource
+        self.airDayName = airDay
         self.tags = tags
         self.studios = studios
+        self.trackedAnimes = []
         self.titleShort = titleShort
         self.titleRomanized = titleRomanized
         self.titleKana = titleKana
@@ -101,8 +94,4 @@ final class Anime {
         self.lastModified = lastModified
         self.added = added
     }
-    
-    
-
-    
 }

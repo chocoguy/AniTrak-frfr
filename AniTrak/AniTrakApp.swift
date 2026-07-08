@@ -19,20 +19,15 @@ struct AniTrakApp: App {
     
     init() {
             do {
-                let container = try ModelContainer(for:
-                    Anime.self,
-                    TrackedAnime.self,
-                    WatchStatus.self,
-                    Season.self,
-                    MediaType.self,
-                    OriginalSource.self,
-                    AirDay.self,
-                    Tag.self,
-                    Studio.self
+                let schema = Schema([Anime.self, TrackedAnime.self])
+                let configuration = ModelConfiguration(
+                    "AnimeCloud",
+                    schema: schema,
+                    cloudKitDatabase: .private("iCloud.com.vanillacoffeesoft.AniTrak")
                 )
+                let container = try ModelContainer(for: schema, configurations: [configuration])
                 self.container = container
 
-                // Seed data on first launch
                 Task {
                     do {
                         let context = ModelContext(container)
