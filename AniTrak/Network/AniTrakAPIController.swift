@@ -122,7 +122,7 @@ actor AnimeAPIController {
     static let shared = AnimeAPIController()
     
     #warning("Before TestFlight: point baseURL at the hosted HTTPS API and replace the hardcoded /sync password — localhost only works in the simulator.")
-    private let baseURL = URL(string: "http://localhost:5265/api/AniTrak/")!
+    private let baseURL = URL(string: "https://vanillacoffeesoft.net/api/AniTrak/")!
     private let decoder: JSONDecoder
     
     private init() {
@@ -241,7 +241,7 @@ actor AnimeAPIController {
         guard var components = URLComponents(url: baseURL.appendingPathComponent("anime/search"), resolvingAgainstBaseURL: true) else {
             throw URLError(.badURL)
         }
-        components.queryItems = [URLQueryItem(name: "q", value: query)]
+        components.queryItems = [URLQueryItem(name: "q", value: query), URLQueryItem(name: "password", value: "supersecretlacroixrangersixseven")]
         
         guard let url = components.url else {
             throw URLError(.badURL)
@@ -262,7 +262,7 @@ actor AnimeAPIController {
         guard var components = URLComponents(url: baseURL.appendingPathComponent("anime/search/forcemal"), resolvingAgainstBaseURL: true) else {
             throw URLError(.badURL)
         }
-        components.queryItems = [URLQueryItem(name: "q", value: query)]
+        components.queryItems = [URLQueryItem(name: "q", value: query), URLQueryItem(name: "password", value: "supersecretlacroixrangersixseven")]
         
         guard let url = components.url else {
             throw URLError(.badURL)
@@ -302,6 +302,8 @@ actor AnimeAPIController {
 
     func getRecommendationsMal(malId: Int) async throws -> [AnimeRecommendation] {
         let url = baseURL.appendingPathComponent("anime/\(malId)/recommendations")
+        
+        
 
         let (data, response) = try await URLSession.shared.data(from: url)
 
@@ -407,7 +409,7 @@ actor AnimeAPIController {
             malDropped: apiAnime.malDropped > 0 ? apiAnime.malDropped : nil,
             malPlanToWatch: apiAnime.malPlanToWatch > 0 ? apiAnime.malPlanToWatch : nil,
             poster: apiAnime.poster,
-            episodeTime: apiAnime.episodeLength > 0 ? apiAnime.episodeLength : nil,
+            episodeTime: apiAnime.episodeLength > 0 ? apiAnime.episodeLength : 1400,
             lastSynced: realDate(apiAnime.lastSynced),
             pullCount: 0,
             lastModified: realDate(apiAnime.lastModified),
@@ -427,7 +429,7 @@ actor AnimeAPIController {
         guard var components = URLComponents(url: baseURL.appendingPathComponent("anime/\(apiId)/sync"), resolvingAgainstBaseURL: true) else {
             throw URLError(.badURL)
         }
-        components.queryItems = [URLQueryItem(name: "password", value: "change-me")]
+        components.queryItems = [URLQueryItem(name: "password", value: "supersecretlacroixrangersixseven")]
         
         guard let url = components.url else {
             throw URLError(.badURL)
@@ -442,6 +444,8 @@ actor AnimeAPIController {
         // The /sync route just returns the synced anime's id as an integer.
         let syncedId = try JSONDecoder().decode(Int.self, from: data)
         let apiAnime = try await fetchAnime(by: syncedId)
+        
+
 
         let local = try importAnime(from: apiAnime, into: context)
         try context.save()

@@ -18,6 +18,8 @@ struct EditTrackedAnimeForm: View {
     @Bindable var currentTrackedAnime: TrackedAnime
 
     @State private var showDeleteConfirmation = false
+    @State private var showEpisodeCountAlert = false
+    @State private var episodeCountInput = 0
 
     private var statusName: String { currentTrackedAnime.statusName }
 
@@ -88,6 +90,29 @@ struct EditTrackedAnimeForm: View {
         } message: {
             Text("\(currentTrackedAnime.displayTitle) Tracked record removed.")
         }
+        .alert("Set Episode Count", isPresented: $showEpisodeCountAlert) {
+            TextField("Episodes", value: $episodeCountInput, format: .number)
+                #if os(iOS)
+                .keyboardType(.numberPad)
+                #endif
+
+            Button("Save") {
+                applyEpisodeCount()
+            }
+
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Enter the total number of episodes for this anime.")
+        }
+    }
+
+    private func applyEpisodeCount() {
+        guard let anime = currentTrackedAnime.anime else { return }
+        save { anime.updateEpisodeTotal(episodeCountInput) }
+        presentToast(ToastValue(
+            icon: Image(systemName: "checkmark.circle.fill"),
+            message: "Episode count set to \(anime.episodes)"
+        ))
     }
 
 
@@ -299,7 +324,24 @@ struct EditTrackedAnimeForm: View {
     private func detailsSection(_ anime: Anime) -> some View {
         Section("Details") {
             LabeledContent("Year", value: anime.year.formatted(.number.grouping(.never)))
-            LabeledContent("Episodes", value: "\(anime.episodes)")
+
+            Button {
+                episodeCountInput = anime.episodes
+                showEpisodeCountAlert = true
+            } label: {
+                HStack {
+                    Text("Episodes")
+                        .foregroundStyle(.primary)
+                    Spacer()
+                    Text(anime.episodes > 0 ? "\(anime.episodes)" : "?")
+                        .foregroundStyle(.secondary)
+                    Image(systemName: "pencil")
+                        .font(.caption)
+                        .foregroundStyle(.tint)
+                }
+            }
+            .buttonStyle(.plain)
+
             LabeledContent("Season", value: prettify(anime.seasonName))
             LabeledContent("Media Type", value: prettify(anime.mediaTypeName))
             LabeledContent("Original Source", value: prettify(anime.originalSourceName))

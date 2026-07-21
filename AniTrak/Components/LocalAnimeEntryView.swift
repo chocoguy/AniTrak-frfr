@@ -66,7 +66,7 @@ struct LocalAnimeEntryView: View {
 
         return Picker(label, selection: selection) {
             ForEach(allOptions, id: \.self) { name in
-                Text(name).tag(name)
+                Text(name.replacingOccurrences(of: "_", with: " ").capitalized).tag(name.replacingOccurrences(of: "_", with: " ").capitalized)
             }
         }
     }

@@ -21,6 +21,10 @@ struct SeasonalForm: View {
     @State private var loadFailed = false
     @State private var importingIds: Set<Int> = []
 
+    @State private var showNoEpisodesAlert = false
+    @State private var userEpisodesCount: Int = 12
+    @State private var pendingAnime: Anime?
+
     private var trackedMalIds: Set<Int> {
         Set(allTracked.compactMap { $0.anime?.malAnimeId })
     }
@@ -83,6 +87,22 @@ struct SeasonalForm: View {
             }
             .refreshable {
                 await loadSeasonal()
+            }
+            .alert("Episode Count Needed", isPresented: $showNoEpisodesAlert) {
+                TextField("Episodes", value: $userEpisodesCount, format: .number)
+                    #if os(iOS)
+                    .keyboardType(.numberPad)
+                    #endif
+
+                Button("Add") {
+                    confirmEpisodeCount()
+                }
+
+                Button("Cancel", role: .cancel) {
+                    pendingAnime = nil
+                }
+            } message: {
+                Text("It appears this Anime does not have an episode count. Please enter the number of episodes.")
             }
         }
     }
@@ -154,28 +174,47 @@ struct SeasonalForm: View {
             do {
                 let anime = try await AnimeAPIController.shared.importAnime(by: result.malId, into: context)
 
-                // Overwrite
-                if anime.trackedAnimes?.isEmpty ?? true {
-                    let tracked = TrackedAnime(anime: anime, statusName: "plan_to_watch")
-                    context.insert(tracked)
-                    try context.save()
+                
+                if anime.episodes == 0 {
+                    importingIds.remove(result.malId)
+                    pendingAnime = anime
+                    userEpisodesCount = 12
+                    showNoEpisodesAlert = true
+                    return
                 }
 
-                Haptics.success()
-                presentToast(ToastValue(
-                    icon: Image(systemName: "checkmark.circle.fill"),
-                    message: "\(result.displayTitle) added"
-                ))
+                finalizeTracking(for: anime, title: result.displayTitle)
             } catch {
                 Haptics.error()
                 presentToast(ToastValue(
                     icon: Image(systemName: "exclamationmark.triangle.fill"),
                     message: "Failed to add \(result.displayTitle)"
                 ))
+                importingIds.remove(result.malId)
             }
-
-            importingIds.remove(result.malId)
         }
+    }
+
+    private func confirmEpisodeCount() {
+        guard let anime = pendingAnime else { return }
+        anime.episodes = max(userEpisodesCount, 0)
+        pendingAnime = nil
+        finalizeTracking(for: anime, title: anime.shownTitle)
+    }
+
+    private func finalizeTracking(for anime: Anime, title: String) {
+        // Overwrite
+        if anime.trackedAnimes?.isEmpty ?? true {
+            let tracked = TrackedAnime(anime: anime, statusName: "plan_to_watch")
+            context.insert(tracked)
+            try? context.save()
+        }
+
+        Haptics.success()
+        presentToast(ToastValue(
+            icon: Image(systemName: "checkmark.circle.fill"),
+            message: "\(title) added"
+        ))
     }
 
 

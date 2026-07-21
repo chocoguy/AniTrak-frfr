@@ -95,3 +95,16 @@ final class Anime {
         self.added = added
     }
 }
+
+
+extension Anime {
+
+    func updateEpisodeTotal(_ newTotal: Int) {
+        episodes = max(newTotal, 0)
+        lastModified = Date()
+
+        for tracked in trackedAnimes ?? [] where !tracked.isDeleted {
+            tracked.reconcileWithTotal()
+        }
+    }
+}

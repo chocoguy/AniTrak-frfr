@@ -31,7 +31,8 @@ struct AniTrakApp: App {
                 Task {
                     do {
                         let context = ModelContext(container)
-                        try await DataSeeder.shared.seedIfNeeded(context: context)
+                        //Used only for Dev
+                        //try await DataSeeder.shared.seedIfNeeded(context: context)
                     } catch {
                         print("Failed to seed data: \(error)")
                     }

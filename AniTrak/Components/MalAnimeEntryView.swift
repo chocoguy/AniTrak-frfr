@@ -23,6 +23,10 @@ struct MalAnimeEntryView: View {
     @State private var isSearching = false
     @State private var isImporting = false
     @State private var errorMessage: String?
+    
+    @State private var showNoEpisodesAlert = false
+    @State private var userEpisodesCount: Int = 12
+    @State private var pendingAnime: Anime?
 
     @State private var searchTask: Task<Void, Never>?
 
@@ -75,6 +79,22 @@ struct MalAnimeEntryView: View {
                     .padding()
                     .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
             }
+        }
+        .alert("Episode Count Needed", isPresented: $showNoEpisodesAlert) {
+            TextField("Episodes", value: $userEpisodesCount, format: .number)
+                #if os(iOS)
+                .keyboardType(.numberPad)
+                #endif
+
+            Button("Add") {
+                confirmEpisodeCount()
+            }
+
+            Button("Cancel", role: .cancel) {
+                pendingAnime = nil
+            }
+        } message: {
+            Text("It appears this Anime does not have an episode count. Please enter the number of episodes.")
         }
     }
 
@@ -162,23 +182,42 @@ struct MalAnimeEntryView: View {
             do {
                 let anime = try await AnimeAPIController.shared.importAnime(by: result.malId, into: context)
 
-                if addTracking {
-                    createTrackedRecord(for: anime)
+                if anime.episodes == 0 {
+                    isImporting = false
+                    pendingAnime = anime
+                    userEpisodesCount = 12
+                    showNoEpisodesAlert = true
+                    return
                 }
 
-                isImporting = false
-                Haptics.success()
-                presentToast(ToastValue(
-                    icon: Image(systemName: "checkmark.circle.fill"),
-                    message: addTracking ? "Now tracking \(anime.shownTitle)" : "\(anime.shownTitle) added"
-                ))
-                onComplete()
+                finalizeImport(for: anime)
             } catch {
                 isImporting = false
                 Haptics.error()
                 errorMessage = "Failed to add \"\(result.displayTitle)\". Please try again."
             }
         }
+    }
+
+    private func confirmEpisodeCount() {
+        guard let anime = pendingAnime else { return }
+        anime.episodes = max(userEpisodesCount, 0)
+        pendingAnime = nil
+        finalizeImport(for: anime)
+    }
+
+    private func finalizeImport(for anime: Anime) {
+        if addTracking {
+            createTrackedRecord(for: anime)
+        }
+
+        isImporting = false
+        Haptics.success()
+        presentToast(ToastValue(
+            icon: Image(systemName: "checkmark.circle.fill"),
+            message: addTracking ? "Now tracking \(anime.shownTitle)" : "\(anime.shownTitle) added"
+        ))
+        onComplete()
     }
 
     private func createTrackedRecord(for anime: Anime) {

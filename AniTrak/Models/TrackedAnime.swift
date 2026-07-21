@@ -142,6 +142,32 @@ extension TrackedAnime {
         lastModified = Date()
     }
 
+    /// Re-derives progress and status after the anime's total episode count
+    /// changes. Reopens a completed record when newly-added episodes push the
+    /// total past what has already been watched.
+    func reconcileWithTotal() {
+        let total = episodesTotal
+
+        // A newly-known finite total can be lower than what was watched.
+        if total > 0 && episodesWatched > total {
+            episodesWatched = total
+        }
+
+        if total > 0 && episodesWatched >= total && episodesWatched > 0 {
+            statusName = "completed"
+            if stoppedWatching == nil {
+                stoppedWatching = Date()
+            }
+        } else if statusName == "completed" {
+            // More episodes exist than we've watched — resume watching.
+            statusName = "watching"
+            stoppedWatching = nil
+        }
+
+        refreshProgress()
+        lastModified = Date()
+    }
+
     private func refreshProgress() {
         progress = episodesTotal > 0
             ? Float(episodesWatched) / Float(episodesTotal)
