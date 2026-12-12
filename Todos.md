@@ -14,14 +14,14 @@
 - Have a title selector when pulling anime from MAL  ✅
 
 ## Bugs to patch
-- Dropdowns show snake\_case fieldd, flatten these out ✅
+- Dropdowns show snake\_case field, flatten these out ✅
 - Sometimes the anime is pulled with 0 episodes, resync and if it still fails to get the episodes then prompt user for an episode count  ✅
 - Add ability to add episodes to base anime after it's already been imported and reflect with tracked anime record  ✅
-- if episode lenght is pulled as 0 seconds, assume 1400 seconds for each episode  ✅
+- if episode length is pulled as 0 seconds, assume 1400 seconds for each episode  ✅
 - When searching from SQLite, the title retrieved differs (normal, short, kana) Standardize to 1 title ✅
-- UI Tweaks here and there
+- UI Tweaks here and there ✅
 
 ## AniTrak Pro App
-- macOS Exlcusive with optimized mouse/keyboard UI
-- Integrated torrenting capabilities (Qbittorrent Bridge)
-- Integrated video capabillities (MPV Bridge)
+- macOS Exclusive with optimized mouse/keyboard UI
+- Integrated torrent capabilities (Qbittorrent Bridge)
+- Integrated video capabilities (MPV Bridge)
