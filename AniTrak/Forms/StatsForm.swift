@@ -57,6 +57,7 @@ struct StatsForm: View {
                 }
             }
             .contentMargins(.bottom, 30, for: .scrollContent)
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .title) {
                     HStack {
@@ -239,22 +240,27 @@ struct StatsForm: View {
 
     private func horizontalBarCard(_ title: String, data: [CategoryCount]) -> some View {
         chartCard(title) {
-            Chart(data) { item in
-                BarMark(
-                    x: .value("Count", item.count),
-                    y: .value("Category", item.label)
-                )
-                .cornerRadius(4)
-                .foregroundStyle(Color.accentColor.gradient)
-                .annotation(position: .trailing) {
-                    Text("\(item.count)")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
+            let maxCount = max(data.map(\.count).max() ?? 1, 1)
+            VStack(alignment: .leading, spacing: 14) {
+                ForEach(data) { item in
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(item.label)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        HStack(spacing: 8) {
+                            GeometryReader { proxy in
+                                RoundedRectangle(cornerRadius: 4)
+                                    .fill(Color.accentColor.gradient)
+                                    .frame(width: max(proxy.size.width * CGFloat(item.count) / CGFloat(maxCount), 4))
+                            }
+                            .frame(height: 14)
+                            Text("\(item.count)")
+                                .font(.caption2.monospacedDigit())
+                                .foregroundStyle(.secondary)
+                        }
+                    }
                 }
             }
-            .chartYScale(domain: data.map(\.label))
-            .chartXAxis(.hidden)
-            .frame(height: CGFloat(data.count) * 32 + 16)
         }
     }
 

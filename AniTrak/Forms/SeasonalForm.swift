@@ -72,6 +72,7 @@ struct SeasonalForm: View {
                 }
             }
             .contentMargins(.bottom, 30, for: .scrollContent)
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .title) {
                     HStack {

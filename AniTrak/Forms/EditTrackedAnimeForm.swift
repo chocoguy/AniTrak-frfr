@@ -54,6 +54,7 @@ struct EditTrackedAnimeForm: View {
         }
         .navigationTitle(currentTrackedAnime.displayTitle)
         .navigationBarTitleDisplayMode(.inline)
+        .contentMargins(.top, 8, for: .scrollContent)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button {
@@ -220,6 +221,13 @@ struct EditTrackedAnimeForm: View {
             .disabled(statusName == "completed")
 
             Button {
+                addEpisode()
+            } label: {
+                Label("Add Episode", systemImage: "plus.rectangle.on.rectangle")
+            }
+            .disabled(currentTrackedAnime.anime == nil)
+
+            Button {
                 save { currentTrackedAnime.rewatch() }
             } label: {
                 Label("Rewatch", systemImage: "arrow.counterclockwise")
@@ -231,6 +239,15 @@ struct EditTrackedAnimeForm: View {
                 Label("Delete Tracking", systemImage: "trash")
             }
         }
+    }
+
+    private func addEpisode() {
+        guard let anime = currentTrackedAnime.anime else { return }
+        save { anime.updateEpisodeTotal(max(anime.episodes, currentTrackedAnime.episodesWatched) + 1) }
+        presentToast(ToastValue(
+            icon: Image(systemName: "plus.circle.fill"),
+            message: "Episode count set to \(anime.episodes)"
+        ))
     }
 
     private func save(_ action: () -> Void) {
@@ -323,6 +340,16 @@ struct EditTrackedAnimeForm: View {
 
     private func detailsSection(_ anime: Anime) -> some View {
         Section("Details") {
+            
+            
+            if let startedWatching = currentTrackedAnime.startedWatching {
+                LabeledContent("Started Watching", value: startedWatching.formatted(date: .abbreviated, time: .omitted))
+            }
+
+            if let lastWatched = currentTrackedAnime.lastWatched {
+                LabeledContent("Last Watched", value: lastWatched.formatted(date: .abbreviated, time: .omitted))
+            }
+            
             LabeledContent("Year", value: anime.year.formatted(.number.grouping(.never)))
 
             Button {

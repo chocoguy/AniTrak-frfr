@@ -69,7 +69,8 @@ struct LibraryForm: View {
                 }
             }
             .contentMargins(.bottom, 30, for: .scrollContent)
-            .searchable(text: $searchText, prompt: "Search")
+            .navigationBarTitleDisplayMode(.inline)
+            .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search")
             .toolbar {
 
                 ToolbarItem(placement: .title) {

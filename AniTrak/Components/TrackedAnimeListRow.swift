@@ -15,67 +15,65 @@ struct TrackedAnimeListRow: View {
     private var anime: Anime? { currentTrackedAnime.anime }
 
     var body: some View {
-        if let posterString = anime?.poster,
-                       let url = URL(string: posterString) {
-                        AsyncImage(url: url) { phase in
-                            switch phase {
-                            case .success(let image):
-                                image
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fill)
-                            case .failure:
-                                placeholderImage
-                            case .empty:
-                                ProgressView()
-                            @unknown default:
-                                placeholderImage
-                            }
-                        }
-                        .frame(width: 122, height: 183)
-                        .clipShape(RoundedRectangle(cornerRadius: 8))
-                    } else {
-                        placeholderImage
-                            .frame(width: 122, height: 183)
-                    }
-        
-        
-        VStack(alignment: .leading, spacing: 4) {
-                        Text(currentTrackedAnime.displayTitle)
-                            .font(.headline)
-                            .lineLimit(2)
-                            .bold()
+        HStack(alignment: .center, spacing: 12) {
+            poster
+                .frame(width: 122, height: 183)
+                .clipShape(RoundedRectangle(cornerRadius: 8))
 
-            Text("\(anime?.seasonName ?? "unknown") \((anime?.year ?? 0).formatted(.number.grouping(.never)))")
-                .font(.caption.weight(.semibold))
+            VStack(alignment: .leading, spacing: 4) {
+                Text(currentTrackedAnime.displayTitle)
+                    .font(.headline)
+                    .bold()
+                    .lineLimit(3)
+                    .fixedSize(horizontal: false, vertical: true)
 
+                Text("\(anime?.seasonName ?? "unknown") \((anime?.year ?? 0).formatted(.number.grouping(.never)))")
+                    .font(.caption.weight(.semibold))
 
-            Text("EP \(currentTrackedAnime.episodesWatched)/\(currentTrackedAnime.episodesTotal)")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                        HStack(spacing: 8) {
-                                Text(currentTrackedAnime.statusName.capitalized.replacingOccurrences(of: "_", with: " "))
-                                    .font(.caption.weight(.semibold))
-                                    .padding(.horizontal, 8)
-                                    .padding(.vertical, 2)
-                                    .background(ResolveStatusColor(status: currentTrackedAnime.statusName).opacity(0.15))
-                                    .foregroundStyle(.tint)
-                                    .clipShape(Capsule())
-                            }
-            
-            
-            if let progress = currentTrackedAnime.progress {
-                                ProgressView(value: progress)
-                                    .tint(.accentColor)
-                            }
-                        
-                    }
-        
-        Spacer()
-            .padding(.vertical, 4)
+                Text("EP \(currentTrackedAnime.episodesWatched)/\(currentTrackedAnime.episodesTotal)")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+
+                Text(currentTrackedAnime.statusName.capitalized.replacingOccurrences(of: "_", with: " "))
+                    .font(.caption.weight(.semibold))
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 2)
+                    .background(ResolveStatusColor(status: currentTrackedAnime.statusName).opacity(0.15))
+                    .foregroundStyle(.tint)
+                    .clipShape(Capsule())
+
+                if let progress = currentTrackedAnime.progress {
+                    ProgressView(value: progress)
+                        .tint(.accentColor)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.vertical, 4)
     }
-    
-    
-    
+
+    @ViewBuilder
+    private var poster: some View {
+        if let posterString = anime?.poster, let url = URL(string: posterString) {
+            AsyncImage(url: url) { phase in
+                switch phase {
+                case .success(let image):
+                    image
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                case .failure:
+                    placeholderImage
+                case .empty:
+                    ProgressView()
+                @unknown default:
+                    placeholderImage
+                }
+            }
+        } else {
+            placeholderImage
+        }
+    }
+
     private var placeholderImage: some View {
             RoundedRectangle(cornerRadius: 8)
                 .fill(.quaternary)

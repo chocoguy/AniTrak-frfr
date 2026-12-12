@@ -7,7 +7,9 @@
 
 import Foundation
 import SwiftUI
-#if canImport(UIKit)
+#if os(watchOS)
+import WatchKit
+#elseif canImport(UIKit)
 import UIKit
 #endif
 
@@ -24,13 +26,17 @@ extension Date {
 /// Haptic feedback for user actions. No-op on platforms without UIKit haptics (macOS).
 enum Haptics {
     static func success() {
-        #if canImport(UIKit) && !os(tvOS)
+        #if os(watchOS)
+        WKInterfaceDevice.current().play(.success)
+        #elseif canImport(UIKit) && !os(tvOS)
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         #endif
     }
 
     static func error() {
-        #if canImport(UIKit) && !os(tvOS)
+        #if os(watchOS)
+        WKInterfaceDevice.current().play(.failure)
+        #elseif canImport(UIKit) && !os(tvOS)
         UINotificationFeedbackGenerator().notificationOccurred(.error)
         #endif
     }

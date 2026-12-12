@@ -92,10 +92,10 @@
             filePath = "AniTrak/Network/AniTrakAPIController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "423"
-            endingLineNumber = "423"
-            landmarkName = "AnimeAPIController"
-            landmarkType = "3">
+            startingLineNumber = "422"
+            endingLineNumber = "422"
+            landmarkName = "importAnime(from:into:)"
+            landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>
