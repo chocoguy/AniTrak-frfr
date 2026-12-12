@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 struct WatchAnimeDetailsView: View {
 
@@ -103,4 +104,40 @@ struct WatchAnimeDetailsView: View {
     private func prettify(_ name: String) -> String {
         name.replacingOccurrences(of: "_", with: " ").capitalized
     }
+}
+
+#Preview {
+    let config = ModelConfiguration(isStoredInMemoryOnly: true)
+    let container = try! ModelContainer(
+        for: Anime.self, TrackedAnime.self,
+        configurations: config
+    )
+    let context = container.mainContext
+
+    let anime = Anime(
+        dbAnimeId: 1,
+        title: "Mahou Shoujo Madoka★Magica",
+        shownTitle: "Mahou Shoujo Madoka★Magica",
+        year: 2011,
+        episodes: 12,
+        createdLocally: false,
+        season: "winter",
+        poster: "https://cdn.myanimelist.net/images/anime/11/55225l.jpg"
+    )
+    context.insert(anime)
+
+    let trackedAnime = TrackedAnime(
+        anime: anime,
+        statusName: "watching",
+        episodesWatched: 8,
+        startedWatching: Date(yyyyMMdd: "2026-06-16"),
+        lastWatched: Date(yyyyMMdd: "2026-06-25"),
+        yourScore: 9.5
+    )
+    context.insert(trackedAnime)
+
+    return NavigationStack {
+        WatchAnimeDetailsView(trackedAnime: trackedAnime)
+    }
+    .modelContainer(container)
 }

@@ -63,6 +63,7 @@ struct WatchRootView: View {
                         Label(filter.rawValue, systemImage: filter.systemImage)
                             .labelStyle(.titleAndIcon)
                             .font(.caption2)
+                            .foregroundStyle(statusFilter == filter ? Color.black : Color.primary)
                             .padding(.horizontal, 10)
                             .padding(.vertical, 6)
                             .background(

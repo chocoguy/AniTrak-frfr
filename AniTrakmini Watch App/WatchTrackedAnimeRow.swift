@@ -15,34 +15,44 @@ struct WatchTrackedAnimeRow: View {
     }
 
     var body: some View {
-        HStack(spacing: 8) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(trackedAnime.displayTitle)
-                    .font(.headline)
-                    .lineLimit(2)
+        VStack(alignment: .leading, spacing: 6) {
+            Text(trackedAnime.displayTitle)
+                .font(.headline)
+                .lineLimit(3)
+                .frame(maxWidth: .infinity, alignment: .leading)
 
+            HStack(spacing: 8) {
                 Text(episodeText)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
 
-            Button(action: onIncrement) {
-                Image(systemName: "plus.circle.fill")
-                    .font(.title2)
-                    .foregroundStyle(.green)
-            }
-            .buttonStyle(.plain)
-            .disabled(!trackedAnime.canIncrementEpisode)
-            .opacity(trackedAnime.canIncrementEpisode ? 1 : 0.3)
+                Spacer()
 
-            Button(action: onShowDetails) {
-                Image(systemName: "questionmark.circle.fill")
-                    .font(.title2)
-                    .foregroundStyle(.blue)
+                incrementButton
+
+                detailsButton
             }
-            .buttonStyle(.plain)
         }
         .padding(.vertical, 4)
+    }
+
+    private var incrementButton: some View {
+        Button(action: onIncrement) {
+            Image(systemName: "plus.circle.fill")
+                .font(.title2)
+                .foregroundStyle(.green)
+        }
+        .buttonStyle(.plain)
+        .disabled(!trackedAnime.canIncrementEpisode)
+        .opacity(trackedAnime.canIncrementEpisode ? 1 : 0.3)
+    }
+
+    private var detailsButton: some View {
+        Button(action: onShowDetails) {
+            Image(systemName: "questionmark.circle.fill")
+                .font(.title2)
+                .foregroundStyle(.blue)
+        }
+        .buttonStyle(.plain)
     }
 }
